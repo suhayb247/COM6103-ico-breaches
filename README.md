@@ -1,5 +1,9 @@
 # COM6103 Assessment 1 – UK personal data breaches 2019–2026
 
+Suhayb Mohammed · Student number 2402144 · Leeds Trinity University
+
+**Live dashboard:** https://suhayb247.github.io/COM6103-ico-breaches/dashboard/
+
 Interactive dashboard analysing 89,591 personal data breaches reported to the ICO (Q1 2019 – Q3 2026).
 
 ## Questions
