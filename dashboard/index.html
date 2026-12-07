@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK Personal Data Breaches 2019–2026: Cyber Risk, Scale and Regulatory Response</title>
+<script src="plotly-2.35.2.min.js" charset="utf-8"></script>
+<script>window.Plotly || document.write('<script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"><\/script>');</script>
+<script src="data.js"></script>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff; --page: #f6f7f9; --line: #e3e5e8;
+    --text: #191919; --text2: #5c5f66;
+    --cyber: #257de0; --noncyber: #f47230; --accent: #1b64be;
+    --good-bg: #eaf3fd; --warn-bg: #fff4e5;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--page); }
+  header { background: #0e3d7e; color: #fff; padding: 28px 32px 22px; }
+  header h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -.01em; }
+  header p { margin: 0; max-width: 900px; color: #d5e4f7; }
+  nav { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); display: flex; gap: 4px; padding: 0 24px; overflow-x: auto; }
+  nav a { padding: 12px 12px; color: var(--text2); text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap; border-bottom: 3px solid transparent; }
+  nav a:hover, nav a.active { color: var(--accent); border-bottom-color: var(--accent); }
+  main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px 28px; margin-bottom: 24px; scroll-margin-top: 60px; }
+  h2 { margin: 0 0 4px; font-size: 21px; }
+  h3 { margin: 22px 0 6px; font-size: 16px; }
+  .q { color: var(--text2); margin: 0 0 16px; font-size: 15px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 8px 0 4px; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; }
+  .kpi b { display: block; font-size: 28px; line-height: 1.1; }
+  .kpi span { color: var(--text2); font-size: 13px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 24px; }
+  .filters label { display: flex; flex-direction: column; font-size: 12px; font-weight: 600; color: var(--text2); gap: 4px; }
+  select, input[type=range] { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #c9ccd1; border-radius: 6px; min-width: 220px; }
+  .filters .note { font-size: 12.5px; color: var(--text2); max-width: 420px; }
+  button.reset { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 6px; border: 1px solid #c9ccd1; background: #fff; cursor: pointer; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  .chart { width: 100%; min-height: 340px; }
+  .answer { background: var(--good-bg); border-left: 4px solid var(--accent); border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+  .answer p { margin: 4px 0; }
+  .caveat { background: var(--warn-bg); border-left: 4px solid #d28e05; border-radius: 6px; padding: 10px 16px; margin: 12px 0; font-size: 14px; }
+  .muted { color: var(--text2); font-size: 13.5px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: #f1f3f6; font-weight: 600; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  ol.refs li { margin-bottom: 6px; font-size: 14px; }
+  .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; background: #eef0f3; color: var(--text2); margin-left: 6px; vertical-align: middle; }
+  footer { text-align: center; color: var(--text2); font-size: 13px; padding: 10px 24px 40px; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1>UK personal data breaches 2019–2026: cyber risk, scale and regulatory response</h1>
+  <p>An analysis of every personal data breach reported to the Information Commissioner's Office (ICO) from Q1 2019 to Q3 2026, for UK organisations deciding where to put their breach-prevention and incident-response effort.</p>
+</header>
+
+<nav id="nav">
+  <a href="#overview">Overview</a><a href="#q1">Q1 Trend</a><a href="#q2">Q2 Scale</a><a href="#q3">Q3 Investigation</a>
+  <a href="#explore">Explore</a><a href="#leed">Legal, ethics &amp; equality</a><a href="#methods">Methods &amp; limits</a><a href="#refs">References</a>
+</nav>
+
+<main>
+<section id="overview">
+  <h2>The scenario</h2>
+  <p class="q">UK organisations must report serious personal data breaches to the ICO within 72 hours (UK GDPR Art. 33). The ICO publishes an anonymised record of these reports. This dashboard asks three questions an organisation's leadership would need answered:</p>
+  <table>
+    <tr><th style="width:52px">#</th><th>Question</th><th>Data used</th><th>A good answer would…</th></tr>
+    <tr><td>Q1</td><td>Are cyber attacks becoming a bigger share of reported breaches?</td><td>Incident category by quarter</td><td>Show the direction and size of change, with a test that it isn't noise, and check it holds when unusual quarters are removed.</td></tr>
+    <tr><td>Q2</td><td>Do cyber breaches affect more people than human-error breaches?</td><td>Banded number of people affected</td><td>Compare the whole distribution, not just an average, and give an effect size that survives the missing-data problem.</td></tr>
+    <tr><td>Q3</td><td>What makes the ICO more likely to investigate, and does reporting late matter?</td><td>ICO decision, reporting time, sector, size, data subjects</td><td>Isolate each factor's effect while holding the others constant, and show the model predicts better than chance on unseen data.</td></tr>
+  </table>
+  <div class="kpis" id="kpis"></div>
+</section>
+
+<div class="filters" role="group" aria-label="Dashboard filters">
+  <label>Sector<select id="fSector"></select></label>
+  <label>Years: <span id="yrLbl"></span>
+    <span style="display:flex;gap:8px"><select id="fFrom"></select><select id="fTo"></select></span></label>
+  <button class="reset" id="reset">Reset filters</button>
+  <span class="note">Filters update the descriptive charts (marked <span class="pill">filterable</span>). Statistical test results are always for the full dataset.</span>
+</div>
+
+<section id="q1">
+  <h2>Q1. Are cyber attacks a growing share of reported breaches?</h2>
+  <p class="q">Each bar is one quarter's reports. The line below shows what share of them were cyber incidents.</p>
+  <h3>Breach reports per quarter <span class="pill">filterable</span></h3>
+  <div id="c1a" class="chart"></div>
+  <h3>Cyber share of reports <span class="pill">filterable</span></h3>
+  <div id="c1b" class="chart"></div>
+  <div class="answer" id="a1"></div>
+  <h3>Does the finding hold up? (sensitivity checks)</h3>
+  <table id="t1"></table>
+  <div class="caveat">The 2023 Q2 spike (39% cyber) coincides with two supply-chain attacks: the Capita breach, which led roughly 90 organisations to report to the ICO by the end of May 2023, and the MOVEit file-transfer attack in June 2023. One attack on a supplier produces many separate reports, so this data counts <i>reports</i>, not <i>attacks</i>.</div>
+</section>
+
+<section id="q2">
+  <h2>Q2. Do cyber breaches affect more people?</h2>
+  <p class="q">The ICO records how many people each breach affected in bands, from "1 to 9" up to "100k and above".</p>
+  <div class="grid2">
+    <div><h3>People affected per breach <span class="pill">filterable</span></h3><div id="c2a" class="chart"></div></div>
+    <div><h3>Which cyber attacks hit 1,000+ people?</h3><div id="c2b" class="chart"></div></div>
+  </div>
+  <div class="answer" id="a2"></div>
+  <div class="caveat" id="cv2"></div>
+</section>
+
+<section id="q3">
+  <h2>Q3. What makes the ICO investigate, and does reporting late matter?</h2>
+  <p class="q">Each dot shows how much a factor multiplies the odds of an investigation once every other factor is held constant. Right of the line = more likely, left = less likely. The bars are 95% confidence intervals.</p>
+  <div class="grid2">
+    <div><h3>Effect of each factor (odds ratio, log scale)</h3><div id="c3a" class="chart" style="min-height:620px"></div></div>
+    <div>
+      <h3>Investigation rate by reporting time <span class="pill">filterable</span></h3><div id="c3b" class="chart"></div>
+      <h3>How good is the model?</h3>
+      <table id="t3"></table>
+      <p class="muted">AUC = how often the model ranks a randomly chosen investigated breach above a non-investigated one (0.5 = coin toss, 1 = perfect). Measured with 5-fold cross-validation, so every score comes from data the model never saw during training.</p>
+    </div>
+  </div>
+  <div class="answer" id="a3"></div>
+  <div class="caveat">Association, not cause. Late reporting may itself be a sign of a messier, harder-to-contain breach. The fall in investigations after 2021 matches the ICO's 2022 shift towards reprimands rather than fines for the public sector, but recent cases may also still be escalated later. Both explanations are possible; this data cannot separate them.</div>
+</section>
+
+<section id="explore">
+  <h2>Explore the data</h2>
+  <div class="grid2">
+    <div><h3>Cyber share by sector <span class="pill">filterable by year</span></h3><div id="c4a" class="chart" style="min-height:460px"></div></div>
+    <div><h3>Most common breach types <span class="pill">filterable</span></h3><div id="c4b" class="chart" style="min-height:460px"></div></div>
+  </div>
+</section>
+
+<section id="leed">
+  <h2>Legal, ethical, equality and diversity review</h2>
+  <div class="grid2">
+    <div>
+      <h3>Legal</h3>
+      <table>
+        <tr><th>Issue</th><th>How it was handled</th></tr>
+        <tr><td>Licence</td><td>ICO text content is published under the Open Government Licence v3.0, which permits reuse including analysis and republication, provided the source is attributed (see footer).</td></tr>
+        <tr><td>Personal data (UK GDPR / DPA 2018)</td><td>No personal data. The ICO removes organisation names and all identifying details before publishing, and bands the counts of people affected. No attempt was made to re-identify organisations by linking to news reports, and none should be.</td></tr>
+        <tr><td>Ethical approval</td><td>Not required: the data is public, anonymised and about organisations, not individuals, so the brief's "sensitive data" condition does not apply.</td></tr>
+        <tr><td>Legal context of findings</td><td>The 72-hour rule (Art. 33) and special-category data (Art. 9) are legal tests. They are used here as analysis variables, but this is not legal advice.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Who is in the data, and who is left out</h3>
+      <div id="c5a" class="chart" style="min-height:300px"></div>
+      <p class="muted" id="e1"></p>
+    </div>
+  </div>
+  <h3>Equality and diversity: how it affects the findings</h3>
+  <table>
+    <tr><th style="width:24%">Issue</th><th>Effect on findings</th><th style="width:30%">What was done</th></tr>
+    <tr><td><b>Only reported breaches appear.</b> In the 2025 Cyber Security Breaches Survey, under 40% of organisations that had a breach reported it externally.</td><td>Small businesses and charities, which have fewer compliance staff, are probably under-represented, so the data mainly reflects organisations that can recognise and report a breach. "Health" topping the sector list may partly reflect strong reporting culture, not just more breaches.</td><td>Conclusions are framed as "reported breaches", never "all breaches". Sector rankings are treated as reporting patterns.</td></tr>
+    <tr><td><b>Vulnerable groups.</b> Children are affected in 12.7% of breaches and vulnerable adults in 7.4%.</td><td>These breaches carry a higher risk of harm. Q3 shows the ICO is 1.6× (children) and 1.9× (vulnerable adults) more likely to investigate them, which suggests the regulator weights harm to these groups.</td><td>Modelled as separate factors instead of being hidden inside "all data subjects".</td></tr>
+    <tr><td><b>Protected characteristics.</b> 31.8% of breaches include special-category data: health, ethnicity, religion, sexual orientation, gender reassignment and others. These overlap with characteristics protected by the Equality Act 2010.</td><td>A breach exposing ethnicity or sexual orientation can cause discrimination, not just embarrassment. Aggregate counts hide this unequal harm.</td><td>Special-category data flagged and included in the Q3 model (OR 1.21).</td></tr>
+    <tr><td><b>Missing and banded values.</b> 26% of cyber breaches have an unknown size, against 9% of non-cyber.</td><td>Dropping unknowns could bias Q2, because cyber victims often cannot tell how much was stolen.</td><td>Worst-case sensitivity test in Q2. "Unknown" kept as its own category in Q3.</td></tr>
+    <tr><td><b>Classification by ICO staff.</b> Categories are the ICO's "best fit" at a point in time.</td><td>A phishing attack that led to ransomware is recorded under one label only, so cyber subtypes are approximate.</td><td>Main analysis uses the broad cyber/non-cyber split, which is less ambiguous.</td></tr>
+  </table>
+</section>
+
+<section id="methods">
+  <h2>Methods, choices and limits</h2>
+  <h3>Data preparation (full log in GitHub: <code>outputs/cleaning_log.md</code>)</h3>
+  <p>The ICO file has 237,713 rows but only <b>89,591 breaches</b>. Each breach is repeated once for every combination of data type and data subject. Counting rows would have inflated every total 2.65 times. All breach-level fields were checked to be identical within each reference (0 conflicts), then the data was reduced to one row per breach. Text codes such as "Unknown" were treated as missing where a test needed it.</p>
+  <h3>Why these techniques, and which alternatives were rejected</h3>
+  <table>
+    <tr><th>Q</th><th>Chosen</th><th>Why</th><th>Rejected alternative</th></tr>
+    <tr><td>Q1</td><td>Logistic regression of cyber (yes/no) on time, plus a chi-square test across years</td><td>The outcome is yes/no for each breach, so this uses all 89,591 breaches and gives an interpretable "odds per year".</td><td>Linear regression on quarterly percentages: only 31 data points, and percentages are bounded at 0–100. Shown on the chart for reference only (R² = 0.14).</td></tr>
+    <tr><td>Q2</td><td>Mann-Whitney U test, with rank-biserial effect size and Cramér's V</td><td>Size is recorded in ordered bands, not exact numbers, so averages and t-tests are invalid. Mann-Whitney only needs order.</td><td>t-test (needs real numbers). Using band midpoints (invents precision that isn't there).</td></tr>
+    <tr><td>Q3</td><td>Multivariable logistic regression, validated with 5-fold cross-validation</td><td>Separates the effect of reporting time from sector, size and year, which a simple comparison cannot. Odds ratios are explainable to managers.</td><td>Gradient boosting predicts better (AUC 0.88 vs 0.83) but cannot say how much each factor matters. It was used as a benchmark: the gap shows some interactions the simple model misses.</td></tr>
+  </table>
+  <h3>Limits</h3>
+  <ul>
+    <li><b>Huge sample, tiny p-values.</b> With 89,591 breaches almost any difference is "significant", so effect sizes are the main evidence, not p-values.</li>
+    <li><b>Observational data.</b> Every result is an association. Q3 cannot prove that reporting late <i>causes</i> investigations.</li>
+    <li><b>Reports, not attacks.</b> One supplier breach (e.g. Capita) creates many reports, which inflates cyber counts in some quarters.</li>
+    <li><b>Banded and recoded data.</b> Exact numbers of people and exact reporting hours are not published.</li>
+    <li><b>Recent quarters may change.</b> The ICO updates its data, and 3,304 recent cases had no decision yet and were excluded from Q3.</li>
+  </ul>
+  <p class="muted">Tools: Python (pandas, NumPy, SciPy, scikit-learn) for analysis; Plotly.js for the charts. The logistic regression was fitted by IRLS and cross-checked against scikit-learn (largest coefficient difference: 0.011).</p>
+</section>
+
+<section id="refs">
+  <h2>References</h2>
+  <ol class="refs">
+    <li>Cohen, J. (1988) <i>Statistical power analysis for the behavioral sciences</i>. 2nd edn. Hillsdale, NJ: Lawrence Erlbaum Associates.</li>
+    <li>Department for Science, Innovation and Technology and Home Office (2025) <i>Cyber security breaches survey 2025</i>. Available at: <a href="https://www.gov.uk/government/statistics/cyber-security-breaches-survey-2025">https://www.gov.uk/government/statistics/cyber-security-breaches-survey-2025</a></li>
+    <li>Greenland, S. et al. (2016) 'Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations', <i>European Journal of Epidemiology</i>, 31(4), pp. 337–350. Available at: <a href="https://doi.org/10.1007/s10654-016-0149-3">https://doi.org/10.1007/s10654-016-0149-3</a></li>
+    <li>Hanley, J.A. and McNeil, B.J. (1982) 'The meaning and use of the area under a receiver operating characteristic (ROC) curve', <i>Radiology</i>, 143(1), pp. 29–36. Available at: <a href="https://doi.org/10.1148/radiology.143.1.7063747">https://doi.org/10.1148/radiology.143.1.7063747</a></li>
+    <li>Hosmer, D.W., Lemeshow, S. and Sturdivant, R.X. (2013) <i>Applied logistic regression</i>. 3rd edn. Hoboken, NJ: Wiley. Available at: <a href="https://doi.org/10.1002/9781118548387">https://doi.org/10.1002/9781118548387</a></li>
+    <li>Information Commissioner's Office (2022) <i>Open letter from UK Information Commissioner John Edwards to public authorities</i>. Available at: <a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2022/06/open-letter-from-uk-information-commissioner-john-edwards-to-public-authorities">https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2022/06/open-letter-from-uk-information-commissioner-john-edwards-to-public-authorities</a></li>
+    <li>Information Commissioner's Office (2023) <i>ICO statement on Capita incident</i>. Available at: <a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2023/05/ico-statement-on-capita-incident/">https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2023/05/ico-statement-on-capita-incident/</a></li>
+    <li>Information Commissioner's Office (2025) <i>Capita fined £14m for data breach affecting over 6m people</i>. Available at: <a href="https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/10/capita-fined-14m-for-data-breach-affecting-over-6m-people">https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2025/10/capita-fined-14m-for-data-breach-affecting-over-6m-people</a></li>
+    <li>Information Commissioner's Office (2026) <i>Data security incident trends</i> [dataset, Q1 2019–Q3 2026]. Available at: <a href="https://ico.org.uk/action-weve-taken/data-security-incident-trends/">https://ico.org.uk/action-weve-taken/data-security-incident-trends/</a></li>
+    <li>Information Commissioner's Office (n.d.) <i>Data security incident trends: glossary of terms</i>. Available at: <a href="https://cy.ico.org.uk/action-weve-taken/data-security-incident-trends/glossary-of-terms">https://cy.ico.org.uk/action-weve-taken/data-security-incident-trends/glossary-of-terms</a></li>
+    <li>Information Commissioner's Office (n.d.) <i>Copyright and re-use of materials</i>. Available at: <a href="https://ico.org.uk/global/copyright-and-re-use-of-materials/">https://ico.org.uk/global/copyright-and-re-use-of-materials/</a></li>
+    <li>Kerby, D.S. (2014) 'The simple difference formula: an approach to teaching nonparametric correlation', <i>Comprehensive Psychology</i>, 3. Available at: <a href="https://doi.org/10.2466/11.IT.3.1">https://doi.org/10.2466/11.IT.3.1</a></li>
+    <li>Mann, H.B. and Whitney, D.R. (1947) 'On a test of whether one of two random variables is stochastically larger than the other', <i>Annals of Mathematical Statistics</i>, 18(1), pp. 50–60. Available at: <a href="https://doi.org/10.1214/aoms/1177730491">https://doi.org/10.1214/aoms/1177730491</a></li>
+    <li>Pedregosa, F. et al. (2011) 'Scikit-learn: machine learning in Python', <i>Journal of Machine Learning Research</i>, 12, pp. 2825–2830. Available at: <a href="https://jmlr.org/papers/v12/pedregosa11a.html">https://jmlr.org/papers/v12/pedregosa11a.html</a></li>
+    <li>The National Archives (n.d.) <i>Open Government Licence v3.0</i>. Available at: <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/</a></li>
+    <li><i>Data Protection Act 2018</i>, c. 12. Available at: <a href="https://www.legislation.gov.uk/ukpga/2018/12/contents">https://www.legislation.gov.uk/ukpga/2018/12/contents</a></li>
+    <li><i>Equality Act 2010</i>, c. 15. Available at: <a href="https://www.legislation.gov.uk/ukpga/2010/15/contents">https://www.legislation.gov.uk/ukpga/2010/15/contents</a></li>
+    <li><i>UK General Data Protection Regulation</i>, Article 9: processing of special categories of personal data. Available at: <a href="https://www.legislation.gov.uk/eur/2016/679/article/9">https://www.legislation.gov.uk/eur/2016/679/article/9</a></li>
+    <li><i>UK General Data Protection Regulation</i>, Article 33: notification of a personal data breach to the supervisory authority. Available at: <a href="https://www.legislation.gov.uk/eur/2016/679/article/33">https://www.legislation.gov.uk/eur/2016/679/article/33</a></li>
+    <li>Virtanen, P. et al. (2020) 'SciPy 1.0: fundamental algorithms for scientific computing in Python', <i>Nature Methods</i>, 17, pp. 261–272. Available at: <a href="https://doi.org/10.1038/s41592-019-0686-2">https://doi.org/10.1038/s41592-019-0686-2</a></li>
+  </ol>
+</section>
+</main>
+<footer>Contains information from the Information Commissioner's Office, <i>Data security incident trends</i> (Q1 2019–Q3 2026), licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.<br>COM6103 Data Science, Assessment 1 · Leeds Trinity University</footer>
+
+<script>
+const C = { cyber: '#257de0', non: '#f47230', grid: '#e9ebee', text: '#191919', text2: '#5c5f66', ring: '#ffffff' };
+const R = DATA.R, cats = DATA.cats;
+const SEC = cats['Sector'], TYP = cats['Incident Type'], SIZ = cats['No. Data Subjects Affected'],
+      REP = cats['Time Taken to Report'], DEC = cats['Decision Taken'];
+// row: [t, cyber, sector, type, size, report, decision, special, children, vulnerable]
+const rows = DATA.rows, periods = DATA.periods;
+const pct = (x, d = 1) => (100 * x).toFixed(d) + '%';
+const fmt = n => n.toLocaleString('en-GB');
+const base = { font: { family: '-apple-system, Segoe UI, Roboto, sans-serif', size: 12.5, color: C.text },
+  paper_bgcolor: '#fff', plot_bgcolor: '#fff', margin: { l: 56, r: 16, t: 10, b: 50 },
+  hoverlabel: { bgcolor: '#fff', bordercolor: '#c9ccd1', font: { color: C.text } },
+  legend: { orientation: 'h', y: 1.12, x: 0 },
+  xaxis: { gridcolor: C.grid, zeroline: false, linecolor: '#c9ccd1' }, yaxis: { gridcolor: C.grid, zeroline: false } };
+const cfg = { displaylogo: false, responsive: true, modeBarButtonsToRemove: ['lasso2d', 'select2d'] };
+const L = (o) => Object.assign({}, JSON.parse(JSON.stringify(base)), o, {
+  xaxis: Object.assign({}, base.xaxis, o.xaxis || {}), yaxis: Object.assign({}, base.yaxis, o.yaxis || {}) });
+
+// ---------- filters
+const years = [...new Set(periods.map(p => +p.slice(0, 4)))];
+const fS = document.getElementById('fSector'), fF = document.getElementById('fFrom'), fT = document.getElementById('fTo');
+fS.innerHTML = '<option value="-1">All sectors</option>' + SEC.map((s, i) => `<option value="${i}">${s}</option>`).join('');
+fF.innerHTML = years.map(y => `<option>${y}</option>`).join(''); fT.innerHTML = fF.innerHTML; fT.value = years.at(-1);
+function filt(useSector = true) {
+  const s = +fS.value, y0 = (+fF.value - 2019) * 4, y1 = (+fT.value - 2019) * 4 + 3;
+  return rows.filter(r => r[0] >= y0 && r[0] <= y1 && (!useSector || s < 0 || r[2] === s));
+}
+
+// ---------- KPIs
+document.getElementById('kpis').innerHTML = [
+  [fmt(R.n_incidents), 'breaches reported, Q1 2019 – Q3 2026'],
+  [pct(R.cyber_share_overall), 'were cyber incidents'],
+  [R.Q2.pct_1k_plus_cyber / R.Q2.pct_1k_plus_noncyber > 0 ? (R.Q2.pct_1k_plus_cyber / R.Q2.pct_1k_plus_noncyber).toFixed(1) + '×' : '', 'cyber breaches are this much more likely to hit 1,000+ people'],
+  [pct(R.Q3.late_share, 0), 'of breaches reported after the 72-hour deadline'],
+].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join('');
+
+// ---------- static answer text (full-data results)
+const q1 = R.Q1, q2 = R.Q2, q3 = R.Q3;
+document.getElementById('a1').innerHTML = `
+ <p><b>Answer: yes overall, but the rise has stalled.</b> The cyber share grew from ${pct(q1.share_first_q)} of reports in Q1 2019 to ${pct(q1.share_last_q)} in Q3 2026. Over the whole period the odds of a breach being cyber rose by ${((q1.OR_per_year - 1) * 100).toFixed(1)}% a year (OR ${q1.OR_per_year.toFixed(3)}, 95% CI ${q1.CI[0].toFixed(3)}–${q1.CI[1].toFixed(3)}, p &lt; 0.001; across years χ²(${q1.chi2_year.dof}) = ${q1.chi2_year.chi2.toFixed(0)}, p &lt; 0.001).</p>
+ <p>However, from 2022 onwards the trend is flat to slightly <i>down</i> (OR ${q1.sensitivity['2022_onwards_only'].OR.toFixed(3)} per year). The growth happened between 2019 and 2023. Cyber breaches are now a stable quarter of all reports, while human-error breaches are also rising in number.</p>`;
+const sens = q1.sensitivity;
+document.getElementById('t1').innerHTML = `<tr><th>Version of the test</th><th>Change in odds per year</th><th>Conclusion</th></tr>
+ <tr><td>All data, 2019–2026</td><td class="num">${((q1.OR_per_year - 1) * 100).toFixed(1)}%</td><td>Rising</td></tr>
+ <tr><td>Remove the 2023 Q2 spike (Capita/MOVEit)</td><td class="num">${((sens.excluding_2023Q2_spike.OR - 1) * 100).toFixed(1)}%</td><td>Still rising: the spike does not drive the result</td></tr>
+ <tr><td>Remove 2026 (most recent, may be revised)</td><td class="num">${((sens.excluding_2026.OR - 1) * 100).toFixed(1)}%</td><td>Still rising</td></tr>
+ <tr><td>Only 2022 onwards</td><td class="num">${((sens['2022_onwards_only'].OR - 1) * 100).toFixed(1)}%</td><td><b>Not rising</b>: the growth is historical</td></tr>`;
+
+document.getElementById('a2').innerHTML = `
+ <p><b>Answer: yes, by a large margin.</b> The typical cyber breach affected <b>${q2.median_cyber}</b> people; the typical non-cyber breach affected <b>${q2.median_noncyber}</b>. ${pct(q2.pct_1k_plus_cyber)} of cyber breaches reached 1,000+ people, against ${pct(q2.pct_1k_plus_noncyber)} of non-cyber ones. For 100,000+ people the figures are ${pct(q2.pct_100k_plus_cyber)} vs ${pct(q2.pct_100k_plus_noncyber)}, about seven times as often.</p>
+ <p>Mann-Whitney U test: p &lt; 0.001, rank-biserial r = ${q2.rank_biserial.toFixed(2)}, a <b>large</b> effect. Cramér's V = ${q2.cramers_v.toFixed(2)}. In plain terms: pick one cyber and one non-cyber breach at random, and the cyber one is much more likely to be bigger.</p>`;
+document.getElementById('cv2').innerHTML = `<b>Missing-data check:</b> ${pct(q2.unknown_rate_cyber, 0)} of cyber breaches have an unknown size, against ${pct(q2.unknown_rate_noncyber, 0)} of non-cyber. As a worst case, every unknown cyber breach was set to the <i>smallest</i> band and every unknown non-cyber breach to the <i>largest</i>. The effect shrinks to r = ${q2.worst_case_rank_biserial.toFixed(2)} but stays significant (p &lt; 0.001). The conclusion holds even under that assumption.`;
+
+const cf = Object.fromEntries(DATA.coef.map(c => [c.term, c]));
+const orTxt = k => `OR ${cf[k].OR.toFixed(2)} (95% CI ${cf[k].OR_lo.toFixed(2)}–${cf[k].OR_hi.toFixed(2)})`;
+document.getElementById('a3').innerHTML = `
+ <p><b>Answer: late reporting matters, but far less than the type of breach.</b> Holding everything else constant, reporting <b>more than a week</b> after discovery raises the odds of investigation by about half: ${orTxt('report_g_More than 1 week')}. Reporting within 72 hours rather than 24 makes no detectable difference (${orTxt('report_g_24 hours to 72 hours')}).</p>
+ <p>The biggest factors are being a <b>cyber</b> breach (${orTxt('cyber')}) and affecting <b>100,000+ people</b> (${orTxt('size_g_100k and above')}). Breaches involving <b>vulnerable adults</b> (${orTxt('vulnerable')}) or <b>children</b> (${orTxt('children')}) are also more likely to be investigated.</p>
+ <p><b>For an organisation:</b> the 72-hour deadline is a legal duty either way. The data shows the real risk lies in reporting very late and in cyber breaches of children's or vulnerable people's data, so incident-response plans and security spending should prioritise those.</p>`;
+document.getElementById('t3').innerHTML = `<tr><th>Model</th><th>AUC (5-fold CV)</th></tr>
+ <tr><td>Guess the overall rate (baseline)</td><td class="num">${q3.cv_auc_baseline.toFixed(2)}</td></tr>
+ <tr><td><b>Logistic regression (used)</b></td><td class="num"><b>${q3.cv_auc_logistic[0].toFixed(3)} ± ${q3.cv_auc_logistic[1].toFixed(3)}</b></td></tr>
+ <tr><td>Gradient boosting (benchmark)</td><td class="num">${q3.cv_auc_gradient_boosting[0].toFixed(3)} ± ${q3.cv_auc_gradient_boosting[1].toFixed(3)}</td></tr>`;
+
+// ---------- Q3 forest plot (static)
+const labelMap = t => t.replace('report_g_', 'Reported: ').replace('size_g_', 'People affected: ').replace('sector_g_', 'Sector: ')
+  .replace('year_', 'Year: ').replace(/^cyber$/, 'Cyber breach').replace('special_cat', 'Special-category data')
+  .replace(/^children$/, 'Children affected').replace(/^vulnerable$/, 'Vulnerable adults affected');
+const fc = DATA.coef.slice().reverse();
+const isCyberish = t => ['cyber', 'report_g_More than 1 week', 'report_g_72 hours to 1 week', 'report_g_24 hours to 72 hours'].includes(t);
+Plotly.newPlot('c3a', [{
+  type: 'scatter', mode: 'markers', x: fc.map(c => c.OR), y: fc.map(c => labelMap(c.term)),
+  error_x: { type: 'data', symmetric: false, array: fc.map(c => c.OR_hi - c.OR), arrayminus: fc.map(c => c.OR - c.OR_lo), color: '#8a8f98', thickness: 1.5, width: 0 },
+  marker: { size: 9, color: fc.map(c => isCyberish(c.term) ? C.cyber : '#5c5f66'), line: { color: '#fff', width: 2 } },
+  hovertemplate: '%{y}<br>Odds ratio %{x:.2f}<extra></extra>'
+}], L({ margin: { l: 250, r: 16, t: 10, b: 50 }, showlegend: false,
+  xaxis: { type: 'log', title: 'Odds ratio (1 = no effect)', tickvals: [0.05, 0.1, 0.25, 0.5, 1, 2, 4, 8], ticktext: ['0.05', '0.1', '0.25', '0.5', '1', '2', '4', '8'] },
+  yaxis: { automargin: true, gridcolor: '#f3f4f6' },
+  shapes: [{ type: 'line', x0: 1, x1: 1, yref: 'paper', y0: 0, y1: 1, line: { color: '#191919', width: 1, dash: 'dot' } }],
+  annotations: [] }), cfg);
+
+// ---------- Q2b static
+const ts = DATA.typeSize.filter(d => d.n >= 30).sort((a, b) => a.pct_1k - b.pct_1k);
+Plotly.newPlot('c2b', [{ type: 'bar', orientation: 'h', x: ts.map(d => d.pct_1k * 100), y: ts.map(d => d['Incident Type']),
+  marker: { color: C.cyber }, text: ts.map(d => (d.pct_1k * 100).toFixed(0) + '%'), textposition: 'outside', cliponaxis: false,
+  customdata: ts.map(d => d.n), hovertemplate: '%{y}<br>%{x:.1f}% hit 1,000+ people<br>n = %{customdata:,}<extra></extra>' }],
+  L({ margin: { l: 220, r: 40, t: 10, b: 50 }, xaxis: { title: '% of breaches affecting 1,000+ people', ticksuffix: '%' }, yaxis: { automargin: true }, bargap: 0.35 }), cfg);
+
+// ---------- Equality chart (static)
+const subj = DATA.subjects.slice().sort((a, b) => a.n - b.n);
+Plotly.newPlot('c5a', [{ type: 'bar', orientation: 'h', x: subj.map(d => d.n / R.n_incidents * 100), y: subj.map(d => d.subject),
+  marker: { color: subj.map(d => ['Children', 'Vulnerable adults', 'Patients'].includes(d.subject) ? C.cyber : '#9aa0a8') },
+  text: subj.map(d => (d.n / R.n_incidents * 100).toFixed(1) + '%'), textposition: 'outside', cliponaxis: false,
+  hovertemplate: '%{y}: %{x:.1f}% of breaches<extra></extra>' }],
+  L({ margin: { l: 210, r: 40, t: 10, b: 46 }, xaxis: { title: '% of breaches involving this group', ticksuffix: '%' }, yaxis: { automargin: true }, bargap: 0.35 }), cfg);
+document.getElementById('e1').textContent = `Groups at higher risk of harm are highlighted. ${pct(R.equality.pct_special_category)} of breaches exposed special-category data. One breach can involve several groups, so the bars add up to more than 100%.`;
+
+// ---------- filterable charts
+function draw() {
+  fT.value = Math.max(+fT.value, +fF.value);
+  document.getElementById('yrLbl').textContent = `${fF.value}–${fT.value}`;
+  const d = filt(), dAllSec = filt(false);
+  // Q1a + Q1b
+  const n = periods.length, cy = Array(n).fill(0), nc = Array(n).fill(0);
+  d.forEach(r => (r[1] ? cy : nc)[r[0]]++);
+  const idx = [...Array(n).keys()].filter(i => cy[i] + nc[i] > 0);
+  const P = idx.map(i => periods[i]);
+  Plotly.react('c1a', [
+    { type: 'bar', name: 'Cyber', x: P, y: idx.map(i => cy[i]), marker: { color: C.cyber, line: { color: '#fff', width: 1 } }, hovertemplate: '%{x}<br>Cyber: %{y:,}<extra></extra>' },
+    { type: 'bar', name: 'Non-cyber (human error, loss, etc.)', x: P, y: idx.map(i => nc[i]), marker: { color: C.non, line: { color: '#fff', width: 1 } }, hovertemplate: '%{x}<br>Non-cyber: %{y:,}<extra></extra>' }
+  ], L({ barmode: 'stack', bargap: 0.25, yaxis: { title: 'Breach reports' }, xaxis: { tickangle: -45, type: 'category' }, hovermode: 'x unified' }), cfg);
+  const share = idx.map(i => cy[i] / (cy[i] + nc[i]) * 100);
+  const tr = [{ type: 'scatter', mode: 'lines+markers', name: 'Cyber share', x: P, y: share, line: { color: C.cyber, width: 2 },
+    marker: { size: 8, color: C.cyber, line: { color: '#fff', width: 2 } }, hovertemplate: '%{x}<br>Cyber share: %{y:.1f}%<extra></extra>' }];
+  const allView = +fS.value < 0;
+  if (allView) tr.push({ type: 'scatter', mode: 'lines', name: 'Linear trend (whole period)', x: P,
+    y: idx.map(i => (DATA.q1fit.intercept + DATA.q1fit.slope * i / 4) * 100), line: { color: '#5c5f66', width: 2, dash: 'dash' }, hoverinfo: 'skip' });
+  const ann = allView && P.includes('2023 Q2') ? [{ x: '2023 Q2', y: share[P.indexOf('2023 Q2')], text: 'Capita + MOVEit<br>supply-chain attacks', showarrow: true, arrowhead: 0, ax: -70, ay: -10, font: { size: 11.5, color: C.text2 } }] : [];
+  Plotly.react('c1b', tr, L({ yaxis: { title: 'Cyber share of reports', ticksuffix: '%', rangemode: 'tozero' }, xaxis: { tickangle: -45, type: 'category' }, annotations: ann }), cfg);
+
+  // Q2a
+  const order = DATA.sizeOrder, sIdx = order.map(s => SIZ.indexOf(s));
+  const cnt = c => { const a = order.map(() => 0); let tot = 0; d.forEach(r => { if (r[1] === c) { const k = sIdx.indexOf(r[4]); if (k >= 0) { a[k]++; tot++; } } }); return a.map(v => tot ? v / tot * 100 : 0); };
+  Plotly.react('c2a', [
+    { type: 'bar', name: 'Cyber', x: order, y: cnt(1), marker: { color: C.cyber }, hovertemplate: 'Cyber, %{x} people: %{y:.1f}%<extra></extra>' },
+    { type: 'bar', name: 'Non-cyber', x: order, y: cnt(0), marker: { color: C.non }, hovertemplate: 'Non-cyber, %{x} people: %{y:.1f}%<extra></extra>' }
+  ], L({ barmode: 'group', bargap: 0.3, bargroupgap: 0.08, yaxis: { title: '% of breaches (known size)', ticksuffix: '%' }, xaxis: { title: 'People affected' } }), cfg);
+
+  // Q3b
+  const repOrder = ['Less than 24 hours', '24 hours to 72 hours', '72 hours to 1 week', 'More than 1 week'];
+  const inv = [DEC.indexOf('Investigation Pursued'), DEC.indexOf('Regulatory action taken')], nya = DEC.indexOf('Not Yet Assigned');
+  const rate = c => repOrder.map(rp => { const k = REP.indexOf(rp); const s = d.filter(r => r[5] === k && r[6] !== nya && r[1] === c); return s.length ? s.filter(r => inv.includes(r[6])).length / s.length * 100 : null; });
+  Plotly.react('c3b', [
+    { type: 'bar', name: 'Cyber', x: repOrder, y: rate(1), marker: { color: C.cyber }, hovertemplate: 'Cyber, %{x}: %{y:.1f}% investigated<extra></extra>' },
+    { type: 'bar', name: 'Non-cyber', x: repOrder, y: rate(0), marker: { color: C.non }, hovertemplate: 'Non-cyber, %{x}: %{y:.1f}% investigated<extra></extra>' }
+  ], L({ barmode: 'group', bargap: 0.3, bargroupgap: 0.08, yaxis: { title: '% investigated', ticksuffix: '%' }, xaxis: { title: 'Time taken to report' },
+    shapes: [{ type: 'line', x0: 1.5, x1: 1.5, yref: 'paper', y0: 0, y1: 1, line: { color: '#191919', width: 1, dash: 'dot' } }],
+    annotations: [{ x: 1.5, yref: 'paper', y: 1, text: '72-hour deadline', showarrow: false, xanchor: 'left', font: { size: 11, color: C.text2 } }] }), cfg);
+
+  // Explore: sector (year filter only)
+  const secAgg = SEC.map((s, i) => ({ s, n: 0, c: 0 }));
+  dAllSec.forEach(r => { secAgg[r[2]].n++; secAgg[r[2]].c += r[1]; });
+  const sa = secAgg.filter(x => x.n >= 200 && !['Unknown', 'Unassigned'].includes(x.s)).sort((a, b) => a.c / a.n - b.c / b.n);
+  const sel = +fS.value;
+  Plotly.react('c4a', [{ type: 'bar', orientation: 'h', x: sa.map(x => x.c / x.n * 100), y: sa.map(x => x.s),
+    marker: { color: sa.map(x => sel < 0 || SEC[sel] === x.s ? C.cyber : '#c7ccd3') },
+    customdata: sa.map(x => [x.n, x.c]), hovertemplate: '%{y}<br>%{x:.1f}% cyber<br>%{customdata[1]:,} of %{customdata[0]:,} breaches<extra></extra>' }],
+    L({ margin: { l: 210, r: 16, t: 10, b: 46 }, xaxis: { title: '% of sector\'s breaches that were cyber', ticksuffix: '%' }, yaxis: { automargin: true }, bargap: 0.3 }), cfg);
+  // Explore: types
+  const tc = TYP.map((t, i) => ({ t, n: 0, c: 0 }));
+  d.forEach(r => { tc[r[3]].n++; tc[r[3]].c = r[1]; });
+  const tt = tc.filter(x => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 12).reverse();
+  Plotly.react('c4b', [{ type: 'bar', orientation: 'h', x: tt.map(x => x.n), y: tt.map(x => x.t),
+    marker: { color: tt.map(x => x.c ? C.cyber : C.non) }, hovertemplate: '%{y}<br>%{x:,} breaches<extra></extra>' }],
+    L({ margin: { l: 300, r: 16, t: 10, b: 46 }, xaxis: { title: 'Number of breaches (blue = cyber, orange = non-cyber)' }, yaxis: { automargin: true }, bargap: 0.3 }), cfg);
+}
+[fS, fF, fT].forEach(e => e.addEventListener('change', draw));
+document.getElementById('reset').onclick = () => { fS.value = -1; fF.value = years[0]; fT.value = years.at(-1); draw(); };
+draw();
+
+// nav highlight
+const links = [...document.querySelectorAll('nav a')];
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id)); }),
+  { rootMargin: '-40% 0px -55% 0px' }).observe && document.querySelectorAll('section').forEach(s =>
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + s.id)); }), { rootMargin: '-40% 0px -55% 0px' }).observe(s));
+</script>
+</body>
+</html>
