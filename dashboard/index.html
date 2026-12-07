@@ -104,7 +104,7 @@
   <p class="q">The ICO records how many people each breach affected in bands, from "1 to 9" up to "100k and above".</p>
   <div class="grid2">
     <div><h3>People affected per breach <span class="pill">filterable</span></h3><div id="c2a" class="chart"></div></div>
-    <div><h3>Which cyber attacks hit 1,000+ people?</h3><div id="c2b" class="chart"></div></div>
+    <div><h3>Which cyber attacks hit 1,000+ people?</h3><div id="c2b" class="chart"></div><p class="muted">Known-size breaches only. Types with fewer than 100 cases (e.g. denial of service, n = 30) are left out because their percentages are unreliable.</p></div>
   </div>
   <div class="answer" id="a2"></div>
   <div class="caveat" id="cv2"></div>
@@ -296,8 +296,8 @@ Plotly.newPlot('c3a', [{
   annotations: [] }), cfg);
 
 // ---------- Q2b static
-const ts = DATA.typeSize.filter(d => d.n >= 30).sort((a, b) => a.pct_1k - b.pct_1k);
-Plotly.newPlot('c2b', [{ type: 'bar', orientation: 'h', x: ts.map(d => d.pct_1k * 100), y: ts.map(d => d['Incident Type']),
+const ts = DATA.typeSize.filter(d => d.n >= 100).sort((a, b) => a.pct_1k - b.pct_1k);
+Plotly.newPlot('c2b', [{ type: 'bar', orientation: 'h', x: ts.map(d => d.pct_1k * 100), y: ts.map(d => `${d['Incident Type']} (n=${d.n.toLocaleString('en-GB')})`),
   marker: { color: C.cyber }, text: ts.map(d => (d.pct_1k * 100).toFixed(0) + '%'), textposition: 'outside', cliponaxis: false,
   customdata: ts.map(d => d.n), hovertemplate: '%{y}<br>%{x:.1f}% hit 1,000+ people<br>n = %{customdata:,}<extra></extra>' }],
   L({ margin: { l: 220, r: 40, t: 10, b: 50 }, xaxis: { title: '% of breaches affecting 1,000+ people', ticksuffix: '%' }, yaxis: { automargin: true }, bargap: 0.35 }), cfg);
@@ -364,11 +364,12 @@ function draw() {
     L({ margin: { l: 210, r: 16, t: 10, b: 46 }, xaxis: { title: '% of sector\'s breaches that were cyber', ticksuffix: '%' }, yaxis: { automargin: true }, bargap: 0.3 }), cfg);
   // Explore: types
   const tc = TYP.map((t, i) => ({ t, n: 0, c: 0 }));
-  d.forEach(r => { tc[r[3]].n++; tc[r[3]].c = r[1]; });
+  d.forEach(r => { tc[r[3]].n++; tc[r[3]].c += r[1]; });
   const tt = tc.filter(x => x.n > 0).sort((a, b) => b.n - a.n).slice(0, 12).reverse();
-  Plotly.react('c4b', [{ type: 'bar', orientation: 'h', x: tt.map(x => x.n), y: tt.map(x => x.t),
-    marker: { color: tt.map(x => x.c ? C.cyber : C.non) }, hovertemplate: '%{y}<br>%{x:,} breaches<extra></extra>' }],
-    L({ margin: { l: 300, r: 16, t: 10, b: 46 }, xaxis: { title: 'Number of breaches (blue = cyber, orange = non-cyber)' }, yaxis: { automargin: true }, bargap: 0.3 }), cfg);
+  Plotly.react('c4b', [
+    { type: 'bar', orientation: 'h', name: 'Cyber', x: tt.map(x => x.c), y: tt.map(x => x.t), marker: { color: C.cyber, line: { color: '#fff', width: 1 } }, hovertemplate: '%{y}<br>Cyber: %{x:,}<extra></extra>' },
+    { type: 'bar', orientation: 'h', name: 'Non-cyber', x: tt.map(x => x.n - x.c), y: tt.map(x => x.t), marker: { color: C.non, line: { color: '#fff', width: 1 } }, hovertemplate: '%{y}<br>Non-cyber: %{x:,}<extra></extra>' }],
+    L({ barmode: 'stack', margin: { l: 300, r: 16, t: 10, b: 46 }, xaxis: { title: 'Number of breaches' }, yaxis: { automargin: true }, bargap: 0.3 }), cfg);
 }
 [fS, fF, fT].forEach(e => e.addEventListener('change', draw));
 document.getElementById('reset').onclick = () => { fS.value = -1; fF.value = years[0]; fT.value = years.at(-1); draw(); };
