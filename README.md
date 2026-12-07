@@ -28,3 +28,6 @@ Open `dashboard/index.html` in a browser (Plotly.js is bundled as dashboard/plot
 
 ## Data licence
 Contains information from the Information Commissioner's Office, *Data security incident trends*, licensed under the Open Government Licence v3.0.
+
+## Repository note
+The brief asks for the module GitHub repository provided on the assessment page. No repository link had been provided by 7 December 2026, despite requests to the module leader by email and Teams. To avoid missing the deadline, the work is in this personal repository, made **public** so markers can see the full commit history. It will be transferred to the module repository if one is provided.
